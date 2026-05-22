@@ -1,0 +1,64 @@
+# ─── Secrets — never commit ────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*service-account*.json
+*-key.json
+gcp-*.json
+
+# ─── Generated indices / vector stores ─────────────────────────────────────
+# Anyone forking the repo should rebuild these themselves — do not commit them.
+# stores.py writes <INDEX_DIR>/chroma/ and <INDEX_DIR>/bm25/{strategy}.pkl;
+# notebook 01 writes its own tiny Chroma store in notebooks/first_rag_db/.
+indices/
+indices_demo/
+*.chroma/
+**/chroma.sqlite3*
+**/first_rag_db/
+# BM25 pickles, wherever they land (covers a non-default RAG_INDEX_DIR too)
+**/bm25/
+
+# ─── Python / uv ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+*.egg-info/
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ─── Notebooks ─────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ─── Chainlit console runtime ──────────────────────────────────────────────
+.chainlit/
+.files/
+chainlit.db
+
+# ─── Throwaway / stale local helpers (kept out of version control) ─────────
+# `_build_nbNN.py` were the scripts that originally generated the .ipynb files;
+# once a notebook exists, edit it directly in Jupyter — the builders are dead.
+_build_nb*.py
+_diagnostic.py
+_build_big_table.py
+_matrix_*.txt
+
+# ─── Large binary recordings (host elsewhere, link from the README) ────────
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# ─── Live-session teaching materials (kept local; not part of the repo) ────
+script/
+
+# ─── Editors / OS ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
